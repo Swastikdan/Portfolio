@@ -1,324 +1,223 @@
 ---
 import { Image } from "astro:assets";
 
-import {
-    cloudkaptan_logo,
-    home,
-    projects,
-    site,
-    skills,
-    socials,
-    studies,
-} from "@/consts";
+import { home, projects, quote, site, socials, work } from "@/consts";
 import Layout from "@/layouts/Layout.astro";
-import { dateRange } from "@/lib";
+
+const clockTicks = Array.from({ length: 12 }, (_, index) => ({
+	angle: index * 30,
+	major: index % 3 === 0,
+}));
 ---
 
 <Layout title={home.title} description={home.description}>
-    <section class="w-full max-w-2xl mx-auto py-10 md:py-16 px-4 sm:px-6 lg:px-8">
-        <!-- Profile -->
-        <div class="flex items-center gap-x-3" aria-label="Profile information">
-            <div class="shrink-0">
-                <Image
-                    src={site.profile_image}
-                    alt="Avatar of Swastik Dan"
-                    width={16}
-                    height={16}
-                    loading="eager"
-                    class="shrink-0 size-16 rounded-none bg-neutral-500"
-                />
-            </div>
-            <div class="grow">
-                <h1 class="text-2xl font-bold text-neutral-200">Swastik Dan</h1>
-                <p class="text-sm text-neutral-400">
-                    Software Engineer, Eternal Optimist
-                </p>
-            </div>
-        </div>
-        <!-- End Profile -->
+	<header class="mx-auto flex h-[100px] w-full max-w-(--column) items-end justify-between px-4 pb-4">
+		<a href="/" aria-label={site.name}>
+			<Image
+				src={site.profile_image}
+				alt={site.name}
+				width={48}
+				height={48}
+				loading="eager"
+				class="size-12 rounded-[14px] object-cover"
+			/>
+		</a>
+		<span
+			role="img"
+			aria-label="My local time"
+			class="group relative flex h-12 items-center"
+			data-local-clock
+			data-timezone={site.timeZone}
+		>
+			<span
+				aria-hidden="true"
+				data-clock-text
+				class="pointer-events-none absolute inset-y-0 right-full mr-2 flex translate-x-1 items-center text-sm whitespace-nowrap tabular-nums text-foreground/50 opacity-0 transition-[opacity,translate] duration-200 ease-out group-hover:translate-x-0 group-hover:opacity-100"
+			></span>
+			<svg
+				aria-hidden="true"
+				viewBox="0 0 48 48"
+				fill="none"
+				stroke="currentColor"
+				stroke-linecap="round"
+				class="size-6 text-foreground opacity-50"
+			>
+				<circle cx="24" cy="24" r="22.75" stroke-width="2.5"></circle>
+				{clockTicks.map((tick) => (
+					<line
+						x1="24"
+						y1="6.5"
+						x2="24"
+						y2={tick.major ? 10 : 8.5}
+						stroke-width={tick.major ? 2.25 : 1.5}
+						stroke-opacity={tick.major ? 1 : 0.35}
+						transform={`rotate(${tick.angle} 24 24)`}
+					/>
+				))}
+				<g data-clock-hands class="opacity-0 transition-opacity duration-300">
+					<line
+						data-hour-hand
+						x1="24"
+						y1="24"
+						x2="24"
+						y2="15"
+						stroke-width="3.25"
+						transform="rotate(0 24 24)"
+					></line>
+					<line
+						data-minute-hand
+						x1="24"
+						y1="24"
+						x2="24"
+						y2="10.5"
+						stroke-width="2.25"
+						transform="rotate(0 24 24)"
+					></line>
+					<circle cx="24" cy="24" r="2.25" fill="currentColor" stroke="none"></circle>
+					<circle cx="24" cy="24" r="0.9" class="fill-background" stroke="none"></circle>
+				</g>
+			</svg>
+		</span>
+	</header>
 
-        <!-- About -->
-        <div class="mt-8" aria-labelledby="about-me">
-            <h2 id="about-me" class="sr-only">
-                About Me
-            </h2>
-            <p class="text-sm text-neutral-300 font-light">
-                I'm Swastik, a developer who likes making things that work well
-                and feel nice to use. At CloudKaptan I build on Salesforce and
-                wire it up to everything around it. On my own time I make web
-                and mobile apps, mostly the kind I wish already existed. I will
-                absolutely rename a variable for 20 minutes.
-            </p>
-            <ul class="mt-5 flex flex-col gap-y-3">
-                <li class="flex items-center gap-x-2.5">
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="32"
-                        height="32"
-                        class="shrink-0 size-4"
-                        aria-hidden="true"
-                        fill="#ffffff"
-                        viewBox="0 0 256 256"
-                    >
-                        <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"></path>
-                    </svg>
-                    <a
-                        target="_blank"
-                        class="link"
-                        href={`mailto:${site.email}`}
-                        aria-label={`Email: ${site.email}`}
-                    >
-                        {site.email}
-                    </a>
-                </li>
-                <li class="flex items-center gap-x-2.5">
-                    <svg
-                        width="1024"
-                        height="1024"
-                        viewBox="0 0 1024 1024"
-                        fill="none"
-                        class="shrink-0 size-4"
-                        aria-hidden="true"
-                        xmlns="http://www.w3.org/2000/svg"
-                    >
-                        <path
-                            fill-rule="evenodd"
-                            clip-rule="evenodd"
-                            d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z"
-                            transform="scale(64)"
-                            fill="#ffff"
-                        ></path>
-                    </svg>
+	<main class="mx-auto grid w-full max-w-(--column) flex-1 content-start gap-x-6 px-4 pt-2 sm:grid-cols-[6rem_1fr]">
+		<div class="sm:col-span-2">
+			<h1 class="text-xl font-medium tracking-tight">Hi, I’m {site.firstName}.</h1>
+			<p class="mt-3 text-base leading-relaxed text-foreground/70">
+				{home.intro}
+			</p>
+		</div>
 
-                    <a
-                        target="_blank"
-                        class="link"
-                        href={site.github_url}
-                        aria-label={`GitHub profile: ${site.github_profile}`}
-                    >
-                        {site.github_profile}
-                    </a>
-                </li>
-            </ul>
-        </div>
-        <!-- End About -->
+		<section class="mt-8 grid items-baseline gap-x-6 text-base text-foreground/50 first-of-type:mt-10 sm:col-span-2 sm:grid-cols-subgrid">
+			<h2 class="mb-2 sm:mb-0">Work</h2>
+			<ul class="space-y-2">
+				{work.map((entry) => (
+					<li>
+						<div class="flex items-baseline justify-between gap-4">
+							<a
+								href={entry.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="group"
+							>
+								<span class="text-foreground">{entry.company}</span>,{" "}
+								<span class="transition-colors duration-150 group-hover:text-foreground group-focus-visible:text-foreground">
+									{entry.role}
+								</span>
+							</a>
+							<span class="shrink-0 tabular-nums">{entry.period}</span>
+						</div>
+					</li>
+				))}
+			</ul>
+		</section>
 
-        <!-- Projects -->
-        <div class="mt-10 sm:mt-14" aria-labelledby="projects">
-            <h2 id="projects" class="mb-5 font-bold text-neutral-200">
-                Projects
-            </h2>
-            <div class="grid sm:grid-cols-2 gap-6">
-                {projects.map((project) => (
-                    <div class="group flex flex-col h-full border shadow-2xs rounded-none bg-neutral-900 border-neutral-700 shadow-neutral-700/70">
-                        <div class="relative">
-                            <Image
-                                width={400}
-                                height={200}
-                                class="h-36 w-full object-cover rounded-none"
-                                src={project.poster_image}
-                                alt={`Project: ${project.title}`}
-                                loading="eager"
-                            />
-                            <div class="absolute top-2 right-2 flex gap-2">
-                                <a
-                                    href={project.live_url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={`Visit ${project.title}`}
-                                    class="border border-neutral-500 bg-neutral-900 px-3 py-1 text-sm text-white hover:bg-neutral-800"
-                                >
-                                    Visit
-                                </a>
-                                <a
-                                    href={project.github_url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={`${project.title} source code on GitHub`}
-                                    class="border border-neutral-500 bg-neutral-900 px-3 py-1 text-sm text-white hover:bg-neutral-800"
-                                >
-                                    Code
-                                </a>
-                            </div>
-                        </div>
-                        <div class="px-4 py-2">
-                            <h3 class="text-sm md:text-base font-semibold text-neutral-200">
-                                {project.title}
-                            </h3>
-                            <p class="mt-2 text-xs md:text-sm text-neutral-300">
-                                {project.summary}
-                            </p>
-                            <ul
-                                class="mt-3 flex flex-wrap gap-2"
-                                aria-label={`${project.title} technologies`}
-                            >
-                                {project.tags.map((tag) => (
-                                    <li class="border border-neutral-700 px-2 py-1 text-xs text-neutral-400">
-                                        {tag}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </div>
-        <!--End Projects -->
+		<section class="mt-8 grid items-baseline gap-x-6 text-base text-foreground/50 first-of-type:mt-10 sm:col-span-2 sm:grid-cols-subgrid">
+			<h2 class="mb-2 sm:mb-0">Software</h2>
+			<ul class="space-y-2">
+				{projects.map((project) => (
+					<li>
+						<div class="flex items-baseline justify-between gap-4">
+							<a
+								href={project.live_url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="group"
+							>
+								<span class="text-foreground">{project.title}</span>,{" "}
+								<span class="transition-colors duration-150 group-hover:text-foreground group-focus-visible:text-foreground">
+									{project.tagline}
+								</span>
+							</a>
+						</div>
+					</li>
+				))}
+			</ul>
+		</section>
 
-        <!-- Skills -->
-        <div class="my-10 sm:my-14" aria-labelledby="skills">
-            <h2 id="skills" class="mb-5 font-bold text-neutral-200">
-                Tech I use
-            </h2>
-            <ul class="flex flex-row flex-wrap items-start gap-1.5">
-                {skills.map((skill) => (
-                    <li>
-                        <a
-                            href={skill.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="py-2 px-3 inline-flex items-center gap-x-2 text-sm rounded-none bg-neutral-500/20 text-neutral-300 hover:bg-neutral-500/30"
-                        >
-                            <Image
-                                src={skill.icon_url}
-                                alt={`${skill.title} icon`}
-                                width={24}
-                                height={24}
-                                class="shrink-0 size-4"
-                                aria-hidden="true"
-                            />
-                            {skill.title}
-                        </a>
-                    </li>
-                ))}
-            </ul>
-        </div>
-        <!-- End Skills -->
+		<section class="mt-8 grid items-baseline gap-x-6 text-base text-foreground/50 first-of-type:mt-10 sm:col-span-2 sm:grid-cols-subgrid">
+			<h2 class="mb-2 sm:mb-0">Find me</h2>
+			<ul class="space-y-2">
+				{socials.map((social) => (
+					<li>
+						<div class="flex items-baseline justify-between gap-4">
+							<a
+								href={social.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="group"
+							>
+								<span class="text-foreground">{social.name}</span>,{" "}
+								<span class="transition-colors duration-150 group-hover:text-foreground group-focus-visible:text-foreground">
+									{social.handle}
+								</span>
+							</a>
+						</div>
+					</li>
+				))}
+				<li>
+					<div class="flex items-baseline justify-between gap-4">
+						<a href={`mailto:${site.email}`} class="group">
+							<span class="text-foreground">Email</span>,{" "}
+							<span class="transition-colors duration-150 group-hover:text-foreground group-focus-visible:text-foreground">
+								{site.email}
+							</span>
+						</a>
+					</div>
+				</li>
+			</ul>
+		</section>
+	</main>
 
-        <!-- Work Experience -->
-        <div class="mt-10 sm:mt-14" aria-labelledby="work-experience">
-            <h2 id="work-experience" class="mb-5 font-bold text-neutral-200">
-                Work experience
-            </h2>
-            <div class="group relative flex gap-x-5">
-                <div class="relative group-last:after:hidden after:absolute after:top-8 after:bottom-2 after:start-3 after:w-px after:-translate-x-[0.5px] after:bg-neutral-700">
-                    <div class="relative z-10 h-6 w-full flex justify-center items-center">
-                        <Image
-                            src={cloudkaptan_logo}
-                            alt="Cloudkaptan logo"
-                            width={24}
-                            height={24}
-                            class="shrink-0 size-8"
-                            aria-hidden="true"
-                        />
-                    </div>
-                </div>
-                <div class="grow pb-8 group-last:pb-0">
-                    <h3 class="mb-1 text-xs text-neutral-400">
-                        2024 – Present
-                    </h3>
-                    <p class="font-semibold text-sm text-neutral-200">
-                        {`Software Engineer at `}
-                        <a
-                            href="https://www.cloudkaptan.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="underline underline-offset-4 hover:text-neutral-400"
-                        >
-                            CloudKaptan
-                        </a>
-                    </p>
-                    <p class="mt-1 text-sm text-neutral-400">
-                        I build customer-facing web and mobile experiences with
-                        React, React Native, and Node.js, alongside Salesforce
-                        features with Apex and Lightning Web Components. My work
-                        spans product interfaces, integrations, and lending
-                        workflows.
-                    </p>
-                    <ul class="list-disc ms-6 mt-3 space-y-1.5">
-                        <li class="ps-1 text-sm text-neutral-400">
-                            Integrated 4+ external platforms, including Plaid,
-                            Aurora, Enerflo, and DocuSign, into
-                            business-critical lending workflows.
-                        </li>
-                        <li class="ps-1 text-sm text-neutral-400">
-                            Built and maintain APIs for internal services and
-                            third-party integrations.
-                        </li>
-                        <li class="ps-1 text-sm text-neutral-400">
-                            Helping move file storage from Salesforce to AWS so
-                            it scales without the platform limits.
-                        </li>
-                        <li class="ps-1 text-sm text-neutral-400">
-                            Write technical documentation and support users
-                            through product and process changes.
-                        </li>
-                        <li class="ps-1 text-sm text-neutral-400">
-                            2X Salesforce certified
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <!-- End Work Experience -->
-
-        <!-- Education -->
-        <div class="mt-10 sm:mt-14" aria-labelledby="education">
-            <h2 id="education" class="mb-3 font-bold text-neutral-200">
-                Education
-            </h2>
-            <ul class="flex flex-col space-y-4">
-                {studies.map((entry) => (
-                    <li>
-                        <div class="text-sm opacity-80 text-neutral-200">
-                            {dateRange(entry.start, entry.end)}
-                        </div>
-                        <div class="text-white">{entry.school}</div>
-                        <div class="pt-1 text-sm opacity-80 text-neutral-200">
-                            {entry.degree}
-                        </div>
-                    </li>
-                ))}
-            </ul>
-        </div>
-        <!-- End Education -->
-
-        <!-- Let's Connect -->
-        <div class="mt-10 sm:mt-14" aria-labelledby="lets-connect">
-            <h2 id="lets-connect" class="mb-3 font-bold text-neutral-200">
-                Let’s Connect
-            </h2>
-            <p class="text-sm text-neutral-200 pb-3">
-                Have a curious question, a good project, or a favorite film, TV
-                show, or anime to recommend? Find me around the web or drop me a
-                note.
-            </p>
-            <ul class="flex flex-wrap gap-2 text-sm">
-                {socials.map((social) => (
-                    <li class="flex gap-x-2 text-nowrap">
-                        <a
-                            href={social.url}
-                            target="_blank"
-                            class="link"
-                            aria-label={`${site.name} on ${social.name}`}
-                        >
-                            {social.name}
-                        </a>
-                        <span class="text-white pt-1">/</span>
-                    </li>
-                ))}
-                <li class="flex gap-x-2 text-nowrap">
-                    <a
-                        href={`mailto:${site.email}`}
-                        target="_blank"
-                        class="link"
-                        aria-label={`Email ${site.name}`}
-                    >
-                        {site.email}
-                    </a>
-                </li>
-            </ul>
-        </div>
-        <!-- End Let's Connect -->
-    </section>
+	<footer class="mx-auto w-full max-w-(--column) px-4 pt-8 pb-[26px]">
+		<figure class="font-serif text-lg">
+			<blockquote class="text-foreground/70">
+				<p>“{quote.text}”</p>
+			</blockquote>
+			<figcaption class="mt-2 text-foreground/50">— {quote.author}</figcaption>
+		</figure>
+	</footer>
 </Layout>
+
+<script>
+	const clock = document.querySelector<HTMLElement>("[data-local-clock]");
+
+	if (clock) {
+		const timeZone = clock.dataset.timezone || "Asia/Kolkata";
+		const label = clock.querySelector<HTMLElement>("[data-clock-text]");
+		const hands = clock.querySelector<SVGGElement>("[data-clock-hands]");
+		const hourHand = clock.querySelector<SVGLineElement>("[data-hour-hand]");
+		const minuteHand = clock.querySelector<SVGLineElement>("[data-minute-hand]");
+		const formatter = new Intl.DateTimeFormat("en-GB", {
+			timeZone,
+			hour: "2-digit",
+			minute: "2-digit",
+			hourCycle: "h23",
+		});
+
+		const updateClock = () => {
+			const now = new Date();
+			const parts = formatter.formatToParts(now);
+			const hours = Number(parts.find((part) => part.type === "hour")?.value ?? 0);
+			const minutes = Number(parts.find((part) => part.type === "minute")?.value ?? 0);
+			const formatted = formatter.format(now);
+
+			if (label) label.textContent = formatted;
+			clock.setAttribute("aria-label", `My local time: ${formatted}`);
+
+			if (hourHand) {
+				hourHand.setAttribute("transform", `rotate(${(hours % 12) * 30 + minutes * 0.5} 24 24)`);
+			}
+			if (minuteHand) {
+				minuteHand.setAttribute("transform", `rotate(${minutes * 6} 24 24)`);
+			}
+			if (hands) {
+				hands.classList.remove("opacity-0");
+				hands.classList.add("opacity-100");
+			}
+		};
+
+		updateClock();
+		window.setInterval(updateClock, 1000);
+	}
+</script>

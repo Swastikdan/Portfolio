@@ -7,8 +7,8 @@ const manifest = {
 		"Explore the portfolio site of Swastik Dan with a range of creative skills and experiences...",
 	start_url: "/",
 	display: "standalone",
-	background_color: "#171717",
-	theme_color: "#171717",
+	background_color: "#f3f4f6",
+	theme_color: "#f3f4f6",
 	orientation: "portrait",
 	categories: [
 		"web developer",
