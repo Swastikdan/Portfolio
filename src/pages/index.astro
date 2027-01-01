@@ -4,7 +4,7 @@ import { Image } from "astro:assets";
 import Icon from "@/components/Icon.astro";
 import LocalClock from "@/components/LocalClock.astro";
 import ProjectList from "@/components/ProjectList.astro";
-import { home, projects, quote, site, skills, socials, work } from "@/consts";
+import { home, projects, quote, site, socials, work } from "@/consts";
 import Layout from "@/layouts/Layout.astro";
 
 const greeting = `Hi, I’m ${site.firstName}.`.split(" ");
@@ -69,11 +69,6 @@ const contacts = [
 			<section class="index-section software">
 				<h2>Software</h2>
 				<ProjectList projects={projects} />
-			</section>
-
-			<section class="index-section">
-				<h2>Skills</h2>
-				<p class="py-1.5 text-pretty">{skills.join(", ")}</p>
 			</section>
 
 			<section class="index-section">

@@ -92,22 +92,6 @@ export const projects = [
 	},
 ];
 
-export const skills = [
-	"Apex",
-	"Lightning Web Components",
-	"TypeScript",
-	"React",
-	"Next.js",
-	"Node.js",
-	"React Native",
-	"Expo",
-	"Java",
-	"Swift",
-	"Rust",
-	"Postgres",
-	"Cloudflare Workers",
-];
-
 export const socials = [
 	{
 		name: "GitHub",
