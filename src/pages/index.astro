@@ -97,10 +97,7 @@ const contacts = [
 			<blockquote>
 				<p>“{quote.text}”</p>
 			</blockquote>
-			<figcaption class="mt-1">
-				<a href={quote.author_url} target="_blank" rel="noopener noreferrer" class="quiet-link">{quote.author}</a>,{" "}
-				<a href={quote.source_url} target="_blank" rel="noopener noreferrer" class="quiet-link">{quote.source}</a>
-			</figcaption>
+			<figcaption class="mt-1">{quote.author}</figcaption>
 		</figure>
 	</footer>
 </Layout>
@@ -129,21 +126,6 @@ const contacts = [
 		.software {
 			position: static;
 		}
-	}
-
-	/* Reads as plain text until it is hovered or focused. */
-	.quiet-link {
-		text-decoration: underline transparent;
-		text-underline-offset: 0.25em;
-		transition:
-			color 150ms,
-			text-decoration-color 150ms;
-	}
-
-	.quiet-link:hover,
-	.quiet-link:focus-visible {
-		color: var(--foreground);
-		text-decoration-color: currentColor;
 	}
 
 	/* The introduction comes into focus word by word, once. */

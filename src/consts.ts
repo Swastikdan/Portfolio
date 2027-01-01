@@ -110,7 +110,4 @@ export const socials = [
 export const quote = {
 	text: "The people who are crazy enough to think they can change the world are the ones who do.",
 	author: "Steve Jobs",
-	author_url: "https://en.wikipedia.org/wiki/Steve_Jobs",
-	source: "“Think different”",
-	source_url: "https://en.wikipedia.org/wiki/Think_different",
 };
