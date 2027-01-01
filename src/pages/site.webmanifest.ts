@@ -20,16 +20,8 @@ const manifest = {
 	],
 	lang: "en-US",
 	icons: [
-		{
-			src: "https://sdhwfcnr1k.ufs.sh/f/fce7dbfd-81b5-49b9-93c3-73b673beb23b-ephj4t.svg",
-			sizes: "192x192",
-			type: "image/svg+xml",
-		},
-		{
-			src: "https://sdhwfcnr1k.ufs.sh/f/fce7dbfd-81b5-49b9-93c3-73b673beb23b-ephj4t.svg",
-			sizes: "512x512",
-			type: "image/svg+xml",
-		},
+		{ src: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
+		{ src: "/icon-512x512.png", sizes: "512x512", type: "image/png" },
 	],
 };
 

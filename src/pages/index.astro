@@ -7,7 +7,7 @@ import ProjectList from "@/components/ProjectList.astro";
 import { home, projects, quote, site, socials, work } from "@/consts";
 import Layout from "@/layouts/Layout.astro";
 
-const greeting = `Hi, I’m ${site.firstName}.`.split(" ");
+const greeting = `Hi, I’m ${site.firstName}`.split(" ");
 const intro = home.intro.split(" ");
 const contacts = [
 	...socials.map((social) => ({ ...social, external: true })),
@@ -126,6 +126,11 @@ const contacts = [
 		.software {
 			position: static;
 		}
+	}
+
+	/* Keep hyphenated words like AI-powered on one line. */
+	.intro span {
+		white-space: nowrap;
 	}
 
 	/* The introduction comes into focus word by word, once. */

@@ -24,19 +24,11 @@ const { title, description } = Astro.props;
         <script is:inline>
             document.documentElement.classList.add("js");
         </script>
-        <link
-            rel="icon"
-            type="image/svg+xml"
-            href="https://sdhwfcnr1k.ufs.sh/f/fce7dbfd-81b5-49b9-93c3-73b673beb23b-ephj4t.svg"
-            media="(prefers-color-scheme: dark)"
-        />
-        <link
-            rel="icon"
-            type="image/svg+xml"
-            href="https://sdhwfcnr1k.ufs.sh/f/fce7dbfd-81b5-49b9-93c3-73b673beb23b-ephj4t.svg"
-            media="(prefers-color-scheme: light)"
-        />
-        <link rel="icon" type="image/x-icon" href="/favicon-light.svg" />
+        <!-- Google needs a crawlable, non-SVG icon. Keep these URLs stable. -->
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="generator" content={Astro.generator} />
 
         <link rel="preconnect" href="https://sdhwfcnr1k.ufs.sh" />

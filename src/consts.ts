@@ -14,7 +14,7 @@ export type IconName =
 export const site = {
 	name: "Swastik Dan",
 	firstName: "Swastik",
-	url: "https://swastikdan.in/",
+	url: "https://www.swastikdan.in/",
 	email: "hello@swastikdan.in",
 	timeZone: "Asia/Kolkata",
 	github_profile: "@Swastikdan",
@@ -31,7 +31,7 @@ export const home = {
 	description:
 		"Swastik Dan is a software engineer from India who builds on Salesforce at CloudKaptan and makes web, mobile and AI-powered apps.",
 	intro:
-		"I’m a software engineer from India. At CloudKaptan, I build on Salesforce and connect it to other systems. In my own time, I make web, mobile and AI-powered apps.",
+		"— a software engineer from India. By day, I build and integrate Salesforce systems at CloudKaptan. By night, I build web, mobile, and AI-powered apps.",
 };
 
 export const notFound = {

@@ -9,7 +9,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  site: "https://swastikdan.in/",
+  site: "https://www.swastikdan.in/",
 
   adapter: vercel(),
   output: "static",
