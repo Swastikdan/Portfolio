@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 
 import tailwindcss from "@tailwindcss/vite";
 import vercel from "@astrojs/vercel";
@@ -16,4 +16,15 @@ export default defineConfig({
   build: {
     inlineStylesheets: "always",
   },
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: "Schibsted Grotesk",
+      cssVariable: "--font-schibsted",
+      weights: ["400 600"],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["system-ui", "sans-serif"],
+    },
+  ],
 });

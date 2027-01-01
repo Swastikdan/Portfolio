@@ -1,0 +1,318 @@
+---
+import { Image } from "astro:assets";
+
+import Icon from "@/components/Icon.astro";
+import type { projects as allProjects } from "@/consts";
+
+type Props = {
+	projects: typeof allProjects;
+};
+
+const { projects } = Astro.props;
+---
+
+{/*
+	With a mouse, each project's card opens beside the list on hover or focus.
+	On touch screens and small windows the same card sits under its row.
+*/}
+<ul data-projects class="projects">
+	{projects.map((project) => (
+		<li data-project class="project">
+			<div class="row flex justify-between gap-4">
+				<a
+					href={project.live_url}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="index-link"
+				>
+					<span class="index-name"><Icon name={project.icon} />{project.title}</span>
+					<span class="index-detail">{project.tagline}</span>
+				</a>
+				<a
+					href={project.github_url}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`${project.title} source code on GitHub`}
+					title="Source code"
+					class="-mr-2.5 flex h-9 w-9 shrink-0 items-center justify-center text-muted transition-colors duration-150 hover:text-foreground"
+				>
+					<Icon name="github" />
+				</a>
+			</div>
+			<div data-card class="card">
+				<div class="shot">
+					<Image
+						src={project.preview}
+						alt={project.preview_alt}
+						widths={[480, 800, 1200]}
+						sizes="(min-width: 40rem) 384px, 100vw"
+						class="aspect-[16/10] w-full object-cover object-top"
+					/>
+				</div>
+				<div class="details text-[0.9375rem] leading-normal">
+					<p>{project.summary}</p>
+					<dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-muted">
+						<dt>Runs on</dt>
+						<dd class="text-foreground">{project.platforms.join(", ")}</dd>
+						<dt>Built with</dt>
+						<dd class="text-foreground">{project.tags.join(", ")}</dd>
+					</dl>
+				</div>
+			</div>
+		</li>
+	))}
+</ul>
+
+<style>
+	.card {
+		margin-block: 0.5rem 2rem;
+	}
+
+	.project:last-child .card {
+		margin-bottom: 0;
+	}
+
+	.shot {
+		overflow: hidden;
+		border: 1px solid var(--line);
+		border-radius: 0.75rem;
+	}
+
+	.details {
+		padding-top: 0.875rem;
+	}
+
+	@media (hover: hover) and (pointer: fine) and (min-width: 40rem) {
+		:global(.js) .card {
+			position: absolute;
+			z-index: 1;
+			top: calc(100% + 0.75rem);
+			right: 0;
+			display: grid;
+			grid-template-columns: 2fr 3fr;
+			width: 100%;
+			min-height: var(--card-height, 0);
+			margin: 0;
+			translate: 0 var(--shift, 0);
+			overflow: hidden;
+			border: 1px solid var(--line);
+			border-radius: 1rem;
+			background: var(--surface);
+			box-shadow: 0 24px 48px -24px rgb(21 24 29 / 0.28);
+			opacity: 0;
+			pointer-events: none;
+		}
+
+		:global(.js) .card[data-state] {
+			opacity: 1;
+		}
+
+		:global(.js) .card[data-state="open"] {
+			z-index: 2;
+		}
+
+		:global(.js) .shot {
+			border-width: 0 1px 0 0;
+			border-radius: 0;
+		}
+
+		/* The shot fills its half without making the card any taller. */
+		:global(.js) .shot {
+			position: relative;
+		}
+
+		:global(.js) .shot :global(img) {
+			position: absolute;
+			inset: 0;
+			height: 100%;
+			object-position: left top;
+		}
+
+		:global(.js) .details {
+			padding: 1rem 1.125rem 1.125rem;
+		}
+
+		.projects[data-active] .project:not([data-active]) .index-name {
+			color: var(--muted);
+		}
+	}
+
+	/* Enough room for the card to sit beside the list, where it can be hovered. */
+	@media (hover: hover) and (pointer: fine) and (min-width: 76rem) {
+		:global(.js) .card {
+			top: 0;
+			grid-template-columns: 1fr;
+			grid-template-rows: auto 1fr;
+			width: 24rem;
+		}
+
+		:global(.js) .shot {
+			border-width: 0 0 1px;
+		}
+
+		:global(.js) .shot :global(img) {
+			position: static;
+			height: auto;
+		}
+
+		:global(.js) .card[data-state="open"] {
+			pointer-events: auto;
+		}
+	}
+</style>
+
+<script>
+	const list = document.querySelector<HTMLElement>("[data-projects]");
+	const hoverMode = window.matchMedia(
+		"(hover: hover) and (pointer: fine) and (min-width: 40rem)",
+	);
+	const besideList = window.matchMedia("(min-width: 76rem)");
+	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+	const easing = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+	if (list) {
+		const items = [...list.querySelectorAll<HTMLElement>("[data-project]")];
+		const cards = items.map((item) => item.querySelector<HTMLElement>("[data-card]"));
+		let active = -1;
+		let timer = 0;
+
+		const settle = () => {
+			cards.forEach((card, index) => {
+				if (index !== active) card?.removeAttribute("data-state");
+			});
+		};
+
+		const stopAnimations = (card: HTMLElement) => {
+			for (const animation of card.getAnimations({ subtree: true })) {
+				if (!(animation instanceof CSSTransition)) animation.cancel();
+			}
+		};
+
+		const markActive = (index: number) => {
+			active = index;
+			list.toggleAttribute("data-active", index >= 0);
+			items.forEach((item, i) => item.toggleAttribute("data-active", i === index));
+		};
+
+		// Give every card the same height, so one can wipe cleanly over another.
+		// Then keep the whole card on screen: slide it up beside the list, or flip it
+		// above the list when it would otherwise run off the bottom.
+		const placeCards = (card: HTMLElement) => {
+			const anchor = card.offsetParent?.getBoundingClientRect();
+			if (!anchor) return;
+			list.style.removeProperty("--card-height");
+			const height = Math.max(...cards.map((other) => other?.offsetHeight ?? 0));
+			list.style.setProperty("--card-height", `${height}px`);
+			const margin = 16;
+			const top = anchor.top + card.offsetTop;
+			const overflow = top + height + margin - window.innerHeight;
+			const flipped = anchor.top - height - 12;
+			let shift = 0;
+			if (overflow > 0) {
+				if (besideList.matches) shift = -Math.min(overflow, Math.max(top - margin, 0));
+				else if (flipped >= margin) shift = flipped - top;
+			}
+			list.style.setProperty("--shift", `${shift}px`);
+		};
+
+		const open = (index: number) => {
+			window.clearTimeout(timer);
+			const card = cards[index];
+			if (!hoverMode.matches || index === active || !card) return;
+
+			const previous = active;
+			if (previous < 0) placeCards(card);
+			markActive(index);
+			cards.forEach((other, i) => {
+				if (!other) return;
+				if (i === previous) other.dataset.state = "under";
+				else if (i !== index) other.removeAttribute("data-state");
+			});
+			stopAnimations(card);
+			card.dataset.state = "open";
+
+			if (reducedMotion.matches) {
+				settle();
+				return;
+			}
+
+			if (previous < 0) {
+				card.animate(
+					{
+						opacity: [0, 1],
+						transform: ["translateY(10px) scale(0.98)", "none"],
+					},
+					{ duration: 320, easing },
+				);
+				settle();
+				return;
+			}
+
+			// Wipe in from the side the pointer is heading towards.
+			const down = index > previous;
+			const wipe = card.animate(
+				{
+					clipPath: [down ? "inset(100% 0 0 0)" : "inset(0 0 100% 0)", "inset(0)"],
+				},
+				{ duration: 480, easing },
+			);
+			card
+				.querySelector("img")
+				?.animate(
+					{ transform: [`translateY(${down ? 18 : -18}%)`, "none"] },
+					{ duration: 480, easing },
+				);
+			wipe.onfinish = () => {
+				if (active === index) settle();
+			};
+		};
+
+		const close = () => {
+			window.clearTimeout(timer);
+			const card = cards[active];
+			markActive(-1);
+			if (!card) return;
+			if (reducedMotion.matches) {
+				settle();
+				return;
+			}
+			const fade = card.animate(
+				{ opacity: [1, 0] },
+				{ duration: 160, easing: "ease-out", fill: "forwards" },
+			);
+			cards.forEach((other) => {
+				if (other !== card) other?.removeAttribute("data-state");
+			});
+			fade.onfinish = () => {
+				if (active < 0) settle();
+				fade.cancel();
+			};
+		};
+
+		items.forEach((item, index) => {
+			item.addEventListener("pointerenter", (event) => {
+				if (event.pointerType === "touch") return;
+				window.clearTimeout(timer);
+				// A short wait ignores a pointer that is only passing through.
+				if (active < 0) timer = window.setTimeout(() => open(index), 70);
+				else open(index);
+			});
+			// Long enough to cross the gap from the row to its card.
+			item.addEventListener("pointerleave", () => {
+				window.clearTimeout(timer);
+				timer = window.setTimeout(close, 220);
+			});
+			item.addEventListener("focusin", (event) => {
+				if ((event.target as HTMLElement).matches(":focus-visible")) open(index);
+			});
+			item.addEventListener("focusout", (event) => {
+				if (!list.contains(event.relatedTarget as Node | null)) close();
+			});
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape" && active >= 0) close();
+		});
+		hoverMode.addEventListener("change", close);
+	}
+</script>

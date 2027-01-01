@@ -1,0 +1,93 @@
+---
+type Props = {
+	timeZone: string;
+	place: string;
+};
+
+const { timeZone, place } = Astro.props;
+const ticks = [0, 90, 180, 270];
+---
+
+<span
+	role="img"
+	aria-label="My local time"
+	data-local-clock
+	data-timezone={timeZone}
+	data-place={place}
+	class="flex items-center gap-2.5 text-muted"
+>
+	<span aria-hidden="true" data-clock-text class="whitespace-nowrap"></span>
+	<svg
+		aria-hidden="true"
+		viewBox="0 0 48 48"
+		fill="none"
+		stroke="currentColor"
+		stroke-linecap="round"
+		class="size-5"
+	>
+		<circle cx="24" cy="24" r="21.5" stroke-width="3.5"></circle>
+		{ticks.map((angle) => (
+			<line x1="24" y1="7.5" x2="24" y2="9.5" stroke-width="2.5" transform={`rotate(${angle} 24 24)`} />
+		))}
+		<line data-hour-hand class="hand" x1="24" y1="24" x2="24" y2="15.5" stroke-width="4"></line>
+		<line data-minute-hand class="hand" x1="24" y1="24" x2="24" y2="11" stroke-width="3"></line>
+	</svg>
+</span>
+
+<style>
+	.hand {
+		transform-origin: 24px 24px;
+	}
+
+	/* The hands wind forward from twelve once, when the page opens. */
+	@media (prefers-reduced-motion: no-preference) {
+		.hand[data-winding] {
+			transition: transform 1400ms var(--ease-out-quint);
+		}
+	}
+</style>
+
+<script>
+	const clock = document.querySelector<HTMLElement>("[data-local-clock]");
+
+	if (clock) {
+		const { timezone, place } = clock.dataset;
+		const label = clock.querySelector<HTMLElement>("[data-clock-text]");
+		const hourHand = clock.querySelector<SVGLineElement>("[data-hour-hand]");
+		const minuteHand = clock.querySelector<SVGLineElement>("[data-minute-hand]");
+		const formatter = new Intl.DateTimeFormat("en-GB", {
+			timeZone: timezone || "Asia/Kolkata",
+			hour: "2-digit",
+			minute: "2-digit",
+			hourCycle: "h23",
+		});
+		let shown = "";
+
+		const updateClock = () => {
+			const time = formatter.format(new Date());
+			if (time === shown) return;
+			shown = time;
+
+			const [hours = 0, minutes = 0] = time.split(":").map(Number);
+			const text = `${time} in ${place}`;
+			if (label) label.textContent = text;
+			clock.setAttribute("aria-label", `My local time: ${text}`);
+			if (hourHand) {
+				hourHand.style.transform = `rotate(${(hours % 12) * 30 + minutes * 0.5}deg)`;
+			}
+			if (minuteHand) {
+				minuteHand.style.transform = `rotate(${minutes * 6}deg)`;
+			}
+		};
+
+		const hands = [hourHand, minuteHand];
+		for (const hand of hands) hand?.setAttribute("data-winding", "");
+		// Commit the twelve o'clock position so the first update animates from it.
+		clock.getBoundingClientRect();
+		updateClock();
+		window.setTimeout(() => {
+			for (const hand of hands) hand?.removeAttribute("data-winding");
+		}, 1500);
+		window.setInterval(updateClock, 1000);
+	}
+</script>
