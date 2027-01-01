@@ -4,7 +4,7 @@ import { Image } from "astro:assets";
 import Icon from "@/components/Icon.astro";
 import LocalClock from "@/components/LocalClock.astro";
 import ProjectList from "@/components/ProjectList.astro";
-import { home, projects, quote, site, socials, work } from "@/consts";
+import { home, projects, quote, site, skills, socials, work } from "@/consts";
 import Layout from "@/layouts/Layout.astro";
 
 const greeting = `Hi, I’m ${site.firstName}.`.split(" ");
@@ -72,6 +72,11 @@ const contacts = [
 			</section>
 
 			<section class="index-section">
+				<h2>Skills</h2>
+				<p class="py-1.5 text-pretty">{skills.join(", ")}</p>
+			</section>
+
+			<section class="index-section">
 				<h2>Find me</h2>
 				<ul>
 					{contacts.map((contact) => (
@@ -93,11 +98,14 @@ const contacts = [
 	</main>
 
 	<footer class="mx-auto w-full max-w-page px-5 pt-20 pb-9 text-muted sm:px-10">
-		<figure class="max-w-[38rem]">
+		<figure>
 			<blockquote>
 				<p>“{quote.text}”</p>
 			</blockquote>
-			<figcaption class="mt-1">{quote.author}</figcaption>
+			<figcaption class="mt-1">
+				<a href={quote.author_url} target="_blank" rel="noopener noreferrer" class="quiet-link">{quote.author}</a>,{" "}
+				<a href={quote.source_url} target="_blank" rel="noopener noreferrer" class="quiet-link">{quote.source}</a>
+			</figcaption>
 		</figure>
 	</footer>
 </Layout>
@@ -126,6 +134,21 @@ const contacts = [
 		.software {
 			position: static;
 		}
+	}
+
+	/* Reads as plain text until it is hovered or focused. */
+	.quiet-link {
+		text-decoration: underline transparent;
+		text-underline-offset: 0.25em;
+		transition:
+			color 150ms,
+			text-decoration-color 150ms;
+	}
+
+	.quiet-link:hover,
+	.quiet-link:focus-visible {
+		color: var(--foreground);
+		text-decoration-color: currentColor;
 	}
 
 	/* The introduction comes into focus word by word, once. */

@@ -29,14 +29,14 @@ export const site = {
 export const home = {
 	title: "Swastik Dan | Software Engineer",
 	description:
-		"Software engineer from India. At CloudKaptan I build on Salesforce and wire it up to everything around it. On my own time, I make web, mobile, and AI-powered apps.",
+		"Swastik Dan is a software engineer from India who builds on Salesforce at CloudKaptan and makes web, mobile and AI-powered apps.",
 	intro:
-		"Software engineer from India. At CloudKaptan I build on Salesforce and wire it up to everything around it; on my own time I make web, mobile, and AI-powered apps.",
+		"I’m a software engineer from India. At CloudKaptan, I build on Salesforce and connect it to other systems. In my own time, I make web, mobile and AI-powered apps.",
 };
 
 export const notFound = {
-	title: "404 | Page Not Found",
-	description: "Page not found.",
+	title: "Page not found | Swastik Dan",
+	description: "This page doesn’t exist.",
 };
 
 export const work = [
@@ -53,9 +53,9 @@ export const projects = [
 	{
 		title: "Flux",
 		icon: "flux" as IconName,
-		tagline: "Local-first player for macOS and Android",
+		tagline: "Media player for your own video files",
 		summary:
-			"Plays the films and shows already in your folders, with no account and no server. Add the optional Rust server to stream them across your network.",
+			"Plays films and shows from folders on your Mac or Android phone, without an account or a server. Add the optional server to watch in a browser or on other devices at home.",
 		platforms: ["macOS", "Android", "Web"],
 		tags: ["Rust", "GPUI", "libmpv", "SQLite", "FFmpeg"],
 		github_url: "https://github.com/Swastikdan/Flux",
@@ -68,21 +68,21 @@ export const projects = [
 		icon: "lightspeed" as IconName,
 		tagline: "File sharing for Mac, Windows and Android",
 		summary:
-			"Sends files straight between nearby devices, with no cloud and no account. Plug in a USB cable and it bonds with Wi-Fi for bigger transfers.",
+			"Sends files directly between devices on the same network, without a cloud service or an account. On a Mac, you can add a USB cable to speed up large transfers to an Android phone.",
 		platforms: ["macOS", "Windows", "Android"],
 		tags: ["Swift", "SwiftUI", "Java", "WPF", "Go"],
 		github_url: "https://github.com/Swastikdan/lightspeed",
 		live_url: "https://lightspeedapp.vercel.app/",
 		preview: lightspeedPreview,
 		preview_alt:
-			"Lightspeed for Mac sending a 9 GB file to a phone at 91.5 MB/s over USB and Wi-Fi",
+			"Lightspeed on a Mac, sending a large video to an Android phone over USB and Wi-Fi",
 	},
 	{
 		title: "Pebbly",
 		icon: "pebbly" as IconName,
-		tagline: "Movie and TV discovery with AI picks",
+		tagline: "Find and track films and TV shows",
 		summary:
-			"Keeps your watchlist and episode progress, and lets you share collections. Ask for something to watch by mood, genre or a film you liked.",
+			"Search films and shows, keep a watchlist and mark the episodes you’ve seen. You can also make collections and share them. Some accounts get AI suggestions.",
 		platforms: ["Web"],
 		tags: ["TanStack Start", "Cloudflare Workers"],
 		github_url: "https://github.com/Swastikdan/Pebbly",
@@ -90,6 +90,22 @@ export const projects = [
 		preview: pebblyPreview,
 		preview_alt: "Pebbly home page with search and a row of trending titles",
 	},
+];
+
+export const skills = [
+	"Apex",
+	"Lightning Web Components",
+	"TypeScript",
+	"React",
+	"Next.js",
+	"Node.js",
+	"React Native",
+	"Expo",
+	"Java",
+	"Swift",
+	"Rust",
+	"Postgres",
+	"Cloudflare Workers",
 ];
 
 export const socials = [
@@ -110,4 +126,7 @@ export const socials = [
 export const quote = {
 	text: "The people who are crazy enough to think they can change the world are the ones who do.",
 	author: "Steve Jobs",
+	author_url: "https://en.wikipedia.org/wiki/Steve_Jobs",
+	source: "“Think different”",
+	source_url: "https://en.wikipedia.org/wiki/Think_different",
 };

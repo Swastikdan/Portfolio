@@ -1,10 +1,11 @@
 import type { APIRoute } from "astro";
 
+import { home } from "@/consts";
+
 const manifest = {
 	name: "Swastik Dan | Portfolio",
 	short_name: "Swastik Dan",
-	description:
-		"Explore the portfolio site of Swastik Dan with a range of creative skills and experiences...",
+	description: home.description,
 	start_url: "/",
 	display: "standalone",
 	background_color: "#f5f6f7",
